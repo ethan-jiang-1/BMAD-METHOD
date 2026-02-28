@@ -48,3 +48,5 @@ flattened-codebase.xml
 *.stats.md
 
 _docs/
+_docs_tools/
+
