@@ -45,6 +45,7 @@ NNNN-{descriptor}.md
 | 编号 | 内容 |
 | --- | --- |
 | [0001](./0001-baseline.md) | 消化层建立时的上游基线（`e65bd65b`，2026-02-28） |
+| [0002](./0002-v4-to-v7-agent-skills.md) | v4 → v7 Agent Skills 架构换血（`e65bd65b` → `466d3822`，2,522 commits）；执行计划见 [`_plan-02`](./_plan-02-v7-digest-rewrite.md) |
 
 ## 每次同步的流程
 
