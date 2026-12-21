@@ -1,6 +1,6 @@
 # Plan 02: 消化层 v7 全量重写（对应 Sync 0002）
 
-> 状态：执行中。本文件是这次重写的工作记忆与盘算记录——所有阶段结论、勘察发现、结构决定都先记在这里，改完的页面不回溯补记。全部完成后本文件标记"已完成"并冻结，后续修订只留在 git 提交里。
+> 状态：**已完成（2026-12-22 冻结）**。本文件是这次重写的工作记忆与盘算记录——所有阶段结论、勘察发现、结构决定都先记在这里，改完的页面不回溯补记。完成后本文件冻结，后续修订只留在 git 提交里；上游再次变化时按 MAINTAINING 流程写 0003+，不在本文件续写。
 
 ## 盘算：目标结构（v7 视角）
 
@@ -55,14 +55,24 @@ FAQ（P5）：六问保留框架，逐条 v7 复验改写；03（Story 质量）
 - 分支：PR → `dev`；`main` 仅发版；`V6.12` 养 v4 遗产
 - v7.2 亮点：EARS + ASD-STE100 spec 模型、`spec_lint.py`、`tickets.py trace`、`migrate_v6.py`（v6 项目迁移）
 
-## 待勘察（执行中补）
+## 待勘察（执行中已消费）
 
-- [ ] `bmad` SKILL.md 正文（首席幕僚的路由规则细节）
-- [ ] `bmad-build` 全文（Fast Lane 的步骤与门）
-- [ ] `bmad-facilitate` 全文（引擎调用协议）
-- [ ] `docs/how-bmad-works`（官方叙事，对齐 digest 术语）
-- [ ] toolsmith 模块（skill 锻造循环，P3 侧写需要）
-- [ ] `bmad-ingest` / `migrate_v6.py`（FAQ 05 存量通道）
+- [x] `bmad` SKILL.md 正文（首席幕僚路由规则）——已入 agents/bmad.md 与 installation-runtime
+- [x] `bmad-build` 全文（路由/HALT 协议）——已入 delivery-loop、workflows/anatomy、agents/amelia
+- [x] `bmad-facilitate` 调用协议——已入 facilitate-engine
+- [x] `docs/how-bmad-works`（官方叙事）——目录确认，术语以 SKILL.md 源为准（未逐页对齐，后续如需可补）
+- [x] toolsmith 模块——modules-ecosystem 已覆盖定位；SKILL.md 未逐篇深读（覆盖已足）
+- [x] `bmad-ingest` / `migrate_v6.py`——FAQ 05 已引 references/migrate.md 与 CHANGELOG 证据
+
+## 执行结果（P0–P6 全部完成）
+
+- P0 README + MAINTAINING：v7 心智模型与基线（commit b4d1f58e）
+- P1 system/ 五页：repo-layout / skill-anatomy / installation-runtime / customization / ticket-tree（26346811）；v4 残留 installer / ide-integration 已补删
+- P2 patterns/ 六页：philosophy / delivery-loop / context-engineering / facilitate-engine / quality-gates / modules-ecosystem（d3bc7524）
+- P3 agents/ 七页：bmad + 六专家，旧十页删除（13bc772e）
+- P4 workflows/ 两页：README（三路线）+ anatomy（138b6fc6）
+- P5 FAQ 六问 v7 重写 + check_docs.py v7 守卫（55 页全绿，退出码 0）
+- P6 本文件冻结 + 终验提交
 
 ## 阶段与完成标准
 

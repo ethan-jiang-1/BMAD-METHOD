@@ -4,33 +4,38 @@
 
 ## 直接回答
 
-复用上下文省的是 token，赔的是质量：窗口越满，注意力越散，输出越差。BMAD 把记忆外置到文件里，新对话本来就不需要旧对话。
+v4 的"每任务强制新对话"纪律在 v7 **退役了**——会话模型交还给宿主管理。但底层判断更硬了：**对话从来不是记忆的存放地**。v7 把这条推到极致：ticket 的 `sources:` 已蒸馏、`knowledge.py --digest` 是全局路由表、`persistent_facts` 是静态事实——任何新会话都能无缝接手。
 
-## 机制
+## v4 的教训去哪了
 
-同一个对话跑完 SM → Dev → 下一个 SM，上下文里堆了：上一个 Story 全文、实现细节、报错、来回讨论。典型规模 50k+ tokens（基线：原 `_docs/12` 陷阱 1 的量级）。后果：
+v4 时代最大的坑是上下文稀释：一个对话连跑 SM→Dev→SM，50k+ tokens 的旧内容把新任务的指令遵循拖垮。v7 用三件套把这个坑**结构性填掉**：
 
-- 模型注意力被旧内容稀释，新 Story 的指令遵循变差
-- 旧 Story 的实现细节"渗入"新 Story，产生不该有的耦合
-- 响应变慢、成本变高，而质量更低——三头都亏
+| 机制 | 取代的 v4 手工动作 |
+| --- | --- |
+| ticket `sources:`（Sofia 切片时蒸馏） | 手贴 Story 文件 + PRD 相关章节 |
+| `knowledge.py --digest` 路由表 | "该找谁"靠人记 |
+| `persistent_facts`（custom 层） | 每次自我介绍项目约束 |
+| 渲染式工作流（`render_skill.py`） | 人肉执行 workflow YAML 步骤 |
 
-## BMAD 的设计本来就是为空上下文准备的
+## 那什么时候还是该开新会话？
 
-这是关键：**你不需要旧对话**。规划阶段的知识已经被 PO 分片进 `docs/prd/` 与 `docs/architecture/`；SM 从分片文档提取，写出自足的 Story 文件（含 Dev Notes：前课、数据模型、API、文件位置、测试要求）。Dev 拿到的是"不问人就能开工"的完整世界——这正是[上下文工程化](../../_digested/patterns/context-engineering.md)的全部目的。
+判断标准从"纪律"变成"**污染**"：
 
-所以正确的心智模型是：**对话是用完即弃的执行器，文件才是记忆。** 每个代理一轮新对话（workflow notes 里反复写的 "(New Chat)"）不是浪费，是设计。
+1. **换了判断主体**——从产品判断（John）切到架构判断（Winston），旧对话里的产品讨论对架构师是稀释物
+2. **修长任务的中间态**——Amelia 跑完一个 ticket 后，对话里堆满了那个 ticket 的实现细节；下一个 ticket 换新会话，反正 ticket 会把上下文带过来
+3. **探索结束**——Mary 的头脑风暴发散很长，收敛产物（简报）落地后，后续工作读产物即可
 
-## 例外与实操边界
+反过来，同一意图的连续追问（facilitate 引擎逐节教练 PRD）**不要**换会话——引擎的 `<!-- open -->` 标记就是为这场对话设计的。
 
-1. **同一代理、同一任务的连续追问**（比如 PO 正在逐节确认 PRD）不必开新对话——任务没完成，状态在交互里。
-2. **Roo Code 等 IDE 的特殊模式**可以在单对话内模拟多代理切换（基线：`_docs/04` 记载的 Roo Code 变体），代价是上下文纪律要自己守。
-3. ** SM 的 Yolo 模式**跳过的是逐节确认，不是新对话纪律——两回事。
+## 无人值守的极端形态
+
+`bmad-build-auto` + headless 模式（协议里 headless 明确跳过问候、不反问）把"会话"的概念推到极限：批量消化 backlog 时每个 ticket 一个干净运行单元——这正是"记忆在文件里"哲学的完全体。
 
 ## 一句话
 
-上下文不是资产是负债：BMAD 花那么大力气把知识写进文件，就是为了让你能随手扔掉对话。
+省 token 的正确姿势不是省对话，是让上下文的结构化程度高到**换会话零成本**——v7 的 ticket tree 就是为这个造的。
 
 ## 继续阅读
 
-- [Story 怎样才算能直接开工](../03_what-makes-story-ready/answer.md)：文件记忆的具体标准
-- 机制详解：[`../_digested/patterns/context-engineering.md`](../../_digested/patterns/context-engineering.md)
+- 蒸馏与路由的机制 → [context-engineering](../../_digested/patterns/context-engineering.md)
+- [Story/ticket 怎样才算能开工](../03_what-makes-story-ready/answer.md)

@@ -4,46 +4,36 @@
 
 ## 直接回答
 
-大增强走 PRD-First（先记录现状再规划），小增强直接造 Story。判断标准是"这次改动会不会碰到你理解外的模块"。
+v7 有专门的存量通道：**`bmad-ingest` 吃进现有代码库，`bmad-deep-recon` 侦察陌生仓库，v6 项目走 `bmad migrate`**。接入点不再是 v4 的"先 document-project 再写 brownfield PRD"，而是让代理先建立项目上下文，再按改动大小选路线。
 
-## 两条路径
+## 三条接入路径
 
-### 路径 A：PRD-First（大项目 / 深水区改动）
+### 路径 A：v6 项目 → `bmad migrate`
 
-```text
-architect *document-project   →  现状文档（基线记录）
-pm *create-brownfield-prd     →  含"现有系统概述+风险评估"的 PRD
-architect *create-brownfield-architecture → 增强架构 + 迁移计划
-po 验证与分片                 →  之后照常进开发循环
-```
+项目里有 v6 时代的 `_bmad/` 或 spec 目录？`bmad migrate`（`references/migrate.md`）+ `migrate_v6.py --fold-specs` 把旧工件折进 v7 的 ticket tree。v7.2.1 修了同名伴生文件的大小写陷阱——旧 spec 不会丢。v4（npm 安装）项目：先升 v6（`V6.12` 分支维护的安装线）再 migrate。
 
-关键差异在模板族：`brownfield-prd-tmpl` / `brownfield-architecture-tmpl` 强制写**回归风险**与**迁移计划**——greenfield 模板没有这两节，因为新项目没有"会碰坏的东西"。
+### 路径 B：陌生代码库 → 侦察后走常规路线
 
-### 路径 B：Direct Enhancement（小增强 / 熟区改动）
+1. `bmad-deep-recon` 深度侦察：架构、接缝、模式摸清
+2. `bmad-project-context` 固化项目上下文
+3. 之后改动走 [选型判断](../01_can-i-skip-planning/answer.md)：有界走 Fast Lane，需要架构变更找 Winston
 
-跳过规划段：`pm` 或 `po` 的 `*create-story` / `*create-epic`（任务 `brownfield-create-story.md` / `brownfield-create-epic.md`）直接产出增量 Story，进开发循环。适合：加一个端点、改一个页面、你完全理解的那块代码的小改。
+### 路径 C：已理解的熟库 → 直接 Fast Lane
 
-## 怎么选
-
-| 信号 | 走哪条 |
-| --- | --- |
-| 要动你读不懂的模块 | A（先让 document-project 替你读懂） |
-| 涉及数据迁移 / 架构变更 | A（回归风险必须成文） |
-| 单点功能增强，边界清晰 | B |
-| 团队还没装 BMAD，先试水 | B（成本最小的一条入口） |
+熟模块的小改动不需要任何仪式：裸 ticket id 或一句描述喂 `bmad-build`。回归风险由 review 档位兜底（动数据/认证的至少 `quick`）。
 
 ## 存量特有的纪律
 
-1. **现状文档是资产不是作业**：`document-project` 的产出会变成后续所有 Story 的 Dev Notes 素材，值得花一轮好会话。
-2. **回归风险优先于功能风险**：QA 的[风险画像](../../_digested/patterns/test-architect.md)在这里最值钱。
-3. **每 Story 一提交**（坑 4）在存量项目里从"建议"升级为"生存必需"——回滚粒度决定你敢不敢跑。
+1. **侦察产物进上下文，不进会话**——recon 的结论经 `bmad-project-context` 固化，后续任何会话可取用，别让一次性的侦察对话变成唯一记忆
+2. **架构变更必须有 spine**——Winston 的 `when`（technical seams / ADR / security）在存量项目里比 greenfield 更常触发
+3. **trace 是回归安全网**——需求 ID 链路核对（`tickets.py trace`）在"改动碰了旧需求"场景里价值最高
 
 ## 一句话
 
-存量项目的核心问题不是"怎么规划新功能"，是"怎么把旧系统的知识搬进代理的世界"——两条路径都服务于这件事。
+存量项目的核心问题从来不是"怎么规划新功能"，是"旧系统的知识怎么进入代理世界"——v7 把这件事做成了三个具名 skill。
 
 ## 继续阅读
 
 - [什么项目该用 BMAD](../01_can-i-skip-planning/answer.md)：上游选型
-- 机制详解：[`../_digested/patterns/brownfield.md`](../../_digested/patterns/brownfield.md)
-- 源码：[`bmad-core/workflows/brownfield-fullstack.yaml`](../../bmad-core/workflows/brownfield-fullstack.yaml)
+- 模块与定制 → [modules-ecosystem](../../_digested/patterns/modules-ecosystem.md)
+- 源码：[`skills/core-tools/bmad/references/migrate.md`](../../skills/core-tools/bmad/references/migrate.md)
