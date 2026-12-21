@@ -1,0 +1,62 @@
+/**
+ * Tests for validatePublishedImplementationModel.
+ *
+ * Usage: node --test docs-site/test/test-validate-published-implementation-model.mjs
+ */
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import { validatePublishedImplementationModel } from '../scripts/validate-published-implementation-model.mjs';
+
+function makeSiteDir() {
+  return fs.mkdtempSync(path.join(os.tmpdir(), 'bmad-site-'));
+}
+
+describe('validatePublishedImplementationModel', () => {
+  it('succeeds on a clean site directory with HTML only', () => {
+    const siteDir = makeSiteDir();
+    try {
+      fs.writeFileSync(path.join(siteDir, 'index.html'), '<html><body><p>Build a Change</p></body></html>\n');
+      validatePublishedImplementationModel(siteDir);
+    } finally {
+      fs.rmSync(siteDir, { recursive: true, force: true });
+    }
+  });
+
+  it('throws with file:line when HTML contains an obsolete implementation term', () => {
+    const siteDir = makeSiteDir();
+    try {
+      fs.writeFileSync(path.join(siteDir, 'index.html'), '<html><body><p>Quick Dev is gone</p></body></html>\n');
+      assert.throws(
+        () => validatePublishedImplementationModel(siteDir),
+        (error) => {
+          assert.match(error.message, /index\.html:1: Quick Dev/);
+          return true;
+        },
+      );
+    } finally {
+      fs.rmSync(siteDir, { recursive: true, force: true });
+    }
+  });
+
+  it('scans nested subdirectories recursively', () => {
+    const siteDir = makeSiteDir();
+    try {
+      const nested = path.join(siteDir, 'guide', 'deep');
+      fs.mkdirSync(nested, { recursive: true });
+      fs.writeFileSync(path.join(nested, 'index.html'), '<html>\n<body>bmad-dev-auto</body>\n</html>\n');
+      assert.throws(
+        () => validatePublishedImplementationModel(siteDir),
+        (error) => {
+          assert.match(error.message, /guide[\\/]deep[\\/]index\.html:2: bmad-dev-auto/);
+          return true;
+        },
+      );
+    } finally {
+      fs.rmSync(siteDir, { recursive: true, force: true });
+    }
+  });
+});

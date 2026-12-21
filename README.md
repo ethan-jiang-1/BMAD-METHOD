@@ -1,194 +1,203 @@
-# BMAD-METHOD™: Universal AI Agent Framework
+![BMad Method v7 — One Chief of Staff. Specialist Agents. An Open Ecosystem of Modules.](docs/images/banner-bmad-method-v7.png)
 
-> ## 🚨 **IMPORTANT VERSION ANNOUNCEMENT** 🚨
->
-> ### Current Stable: v4.x | Next Major: v6 Alpha
->
-> - **v4.x** - The current stable release version available via npm
-> - **v5** - Skipped (replaced by v6)
-> - **[v6-alpha](https://github.com/bmad-code-org/BMAD-METHOD/tree/v6-alpha)** - **NOW AVAILABLE FOR EARLY TESTING!**
->
-> ### 🧪 Try v6 Alpha (Early Adopters Only)
->
-> The next major version of BMAD-METHOD is now available for early experimentation and testing. This is a complete rewrite with significant architectural changes.
->
-> **⚠️ WARNING: v6-alpha is for early adopters who are comfortable with:**
->
-> - Potential breaking changes
-> - Daily updates and instability
-> - Incomplete features
-> - Experimental functionality
->
-> **📅 Timeline:** Official beta version will be merged mid-October 2025
->
-> **To try v6-alpha:**
->
-> ```bash
-> git clone https://github.com/bmad-code-org/BMAD-METHOD.git
-> cd BMAD-METHOD
-> git checkout v6-alpha
-> ```
->
-> ---
 
-[![Version](https://img.shields.io/npm/v/bmad-method?color=blue&label=version)](https://www.npmjs.com/package/bmad-method)
+[![Docs](https://img.shields.io/badge/Docs-docs.bmad--method.org-blue)](https://docs.bmad-method.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen)](https://nodejs.org)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-7289da?logo=discord&logoColor=white)](https://discord.gg/gk8jAdXWmj)
 
-Foundations in Agentic Agile Driven Development, known as the Breakthrough Method of Agile AI-Driven Development, yet so much more. Transform any domain with specialized AI expertise: software development, entertainment, creative writing, business strategy to personal wellness just to name a few.
+**Agile Ai Driven Development — turn an idea or change request into working software without giving up the thinking.**
 
-**[Subscribe to BMadCode on YouTube](https://www.youtube.com/@BMadCode?sub_confirmation=1)**
+Ai Driven Development (AiDD) covers the whole effort, not only the code: what to build, how it holds together, and how it changes as you learn. BMad Method is the agile way to do it — decisions stay explicit, context carries forward, and the process sizes itself to the work. Small changes go straight to build. Complex work gets the depth it needs. The same method covers a weekend prototype and a system with years of history behind it.
 
-**[Join our Discord Community](https://discord.gg/gk8jAdXWmj)** - A growing community for AI enthusiasts! Get help, share ideas, explore AI agents & frameworks, collaborate on tech projects, enjoy hobbies, and help each other succeed. Whether you're stuck on BMad, building your own agents, or just want to chat about the latest in AI - we're here for you! **Some mobile and VPN may have issue joining the discord, this is a discord issue - if the invite does not work, try from your own internet or another network, or non-VPN.**
+## Why BMad Method?
 
-⭐ **If you find this project helpful or useful, please give it a star in the upper right hand corner!** It helps others discover BMAD-METHOD™ and you will be notified of updates!
+Coding assistants are effective at implementation, but they often turn unstated assumptions into code. BMad Method keeps you in control while its agents and workflows make the important decisions explicit and preserve them as context for the work that follows.
 
-## Overview
+- **One front door, unlimited power** — The **BMad Agent (`bmad`)** is your Chief of Staff: ask it anything, let it coordinate setup, updates, and what to run next, and watch its reach expand automatically as you add or customize modules.
+- **Zero skill bloat, adaptive coaching** — Powered by the **BMad Facilitation Engine**, each specialist agent brings deep domain capabilities it recommends organically — offering adaptive coaching across thinking, design, visuals, and deliverables instead of forcing one-size-fits-all forms or flooding your context window with dozens of confusing skills.
+- **Not heavy ceremony, and not a loose bag of prompts** — Small changes go straight to `bmad-build` in one step; larger initiatives scale into shared specs, UX, architecture, and tickets when the work needs them.
+- **Built for solo builders and real teams** — Works for one person on a weekend prototype and scales to teams sharing product decisions, architecture, and ticket context across sessions — on greenfield projects or existing codebases.
+- **Customizable without forking** — Override agent behavior, standing rules, workflows, and facilitation templates per project or per person in `_bmad/custom/` (`bmad-customize`), and keep those customizations cleanly across updates instead of being stuck with fixed prompts.
+- **No lock-in — plays well with any skill** — Built on the open Agent Skills format, so BMad works right alongside any other skills you like (such as `grill-me`). The `bmad` agent coaches them together, and **Toolsmith** can even optimize, evaluate, or make third-party skills customizable for you.
+- **Truly open, not a funnel** — 100% free and MIT-licensed, with no paywalled workflows, paid skill packs, or gated community.
+- **More than software delivery** — BMad Method is just one of many modules operating in the BMad ecosystem, powering far more than random skill collections or software development alone — see the [official modules below](#optional-modules).
 
-**BMAD-METHOD™'s Two Key Innovations:**
+[See how much planning a change needs →](https://docs.bmad-method.org/start/how-bmad-works/)
 
-**1. Agentic Planning:** Dedicated agents (Analyst, PM, Architect) collaborate with you to create detailed, consistent PRDs and Architecture documents. Through advanced prompt engineering and human-in-the-loop refinement, these planning agents produce comprehensive specifications that go far beyond generic AI task generation.
+![BMad v7 overview: the BMad Agent coordinates everything as your Chief of Staff across both the Fast Lane (small changes straight to Amelia for Build and Verify) and Full Depth (Mary to clarify, John, Sally, and Winston to plan and design, Sofia to slice, and Amelia to build and verify), expanding with optional and custom modules](docs/images/bmad-delivery-loop.png)
 
-**2. Context-Engineered Development:** The Scrum Master agent then transforms these detailed plans into hyper-detailed development stories that contain everything the Dev agent needs - full context, implementation details, and architectural guidance embedded directly in story files.
+_Start anywhere. Use BMad end to end, or carry its briefs, specifications, and architecture into your existing delivery workflow._
 
-This two-phase approach eliminates both **planning inconsistency** and **context loss** - the biggest problems in AI-assisted development. Your Dev agent opens a story file with complete understanding of what to build, how to build it, and why.
+## Start Building
 
-**📖 [See the complete workflow in the User Guide](docs/user-guide.md)** - Planning phase, development cycle, and all agent roles
+_Looking for the legacy v6.12 README and docs? Run `npx bmad-method@6 install` for legacy v6.12, or [click here for the V6.12 README](https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/README.md) on the [V6.12 branch](https://github.com/bmad-code-org/BMAD-METHOD/tree/V6.12) (frozen aside from bug fixes; in v7, Toolsmith replaces BMad Builder and Creative replaces Creative Intelligence Suite)._
 
-## Quick Navigation
+You need an AI coding tool that supports skills (such as Claude Code, Codex, or Cursor), [uv](https://docs.astral.sh/uv/) for BMad setup and Python scripts, [Node.js](https://nodejs.org) 22+ with npm, and Git.
 
-### Understanding the BMad Workflow
-
-**Before diving in, review these critical workflow diagrams that explain how BMad works:**
-
-1. **[Planning Workflow (Web UI)](docs/user-guide.md#the-planning-workflow-web-ui)** - How to create PRD and Architecture documents
-2. **[Core Development Cycle (IDE)](docs/user-guide.md#the-core-development-cycle-ide)** - How SM, Dev, and QA agents collaborate through story files
-
-> ⚠️ **These diagrams explain 90% of BMad Method Agentic Agile flow confusion** - Understanding the PRD+Architecture creation and the SM/Dev/QA workflow and how agents pass notes through story files is essential - and also explains why this is NOT taskmaster or just a simple task runner!
-
-### What would you like to do?
-
-- **[Install and Build software with Full Stack Agile AI Team](#quick-start)** → Quick Start Instruction
-- **[Learn how to use BMad](docs/user-guide.md)** → Complete user guide and walkthrough
-- **[See available AI agents](/bmad-core/agents)** → Specialized roles for your team
-- **[Explore non-technical uses](#-beyond-software-development---expansion-packs)** → Creative writing, business, wellness, education
-- **[Create my own AI agents](docs/expansion-packs.md)** → Build agents for your domain
-- **[Browse ready-made expansion packs](expansion-packs/)** → Game dev, DevOps, infrastructure and get inspired with ideas and examples
-- **[Understand the architecture](docs/core-architecture.md)** → Technical deep dive
-- **[Join the community](https://discord.gg/gk8jAdXWmj)** → Get help and share ideas
-
-## Important: Keep Your BMad Installation Updated
-
-**Stay up-to-date effortlessly!** If you already have BMAD-METHOD™ installed in your project, simply run:
+Run the official BMad installer in your project (**recommended**) to pick modules and coding tools once — it always includes **Core Tools**, resolves dependencies automatically, and guards legacy v6 projects:
 
 ```bash
-npx bmad-method install
-# OR
-git pull
-npm run install:bmad
+# Interactive installer: pick modules and coding tools once
+npx bmad-method
+
+# Or headless for scripts and CI
+npx bmad-method install -m method -t claude-code -y
 ```
 
-This will:
-
-- ✅ Automatically detect your existing v4 installation
-- ✅ Update only the files that have changed and add new files
-- ✅ Create `.bak` backup files for any custom modifications you've made
-- ✅ Preserve your project-specific configurations
-
-This makes it easy to benefit from the latest improvements, bug fixes, and new agents without losing your customizations!
-
-## Quick Start
-
-### One Command for Everything (IDE Installation)
-
-**Just run one of these commands:**
+Prefer the Skills CLI directly? Use these pre-made whole-module commands (passing `--skill '*'` so you do not have to pick individual skills one by one):
 
 ```bash
-npx bmad-method install
-# OR if you already have BMad installed:
-git pull
-npm run install:bmad
+npx skills add bmad-code-org/BMAD-METHOD/skills/core-tools --skill '*'
+npx skills add bmad-code-org/BMAD-METHOD/skills/method --skill '*'
 ```
 
-This single command handles:
+**Core Tools** holds the `bmad` agent for setup and help plus shared tools, so every install needs it. **BMad Method** adds the software delivery agents and build workflows.
 
-- **New installations** - Sets up BMad in your project
-- **Upgrades** - Updates existing installations automatically
-- **Expansion packs** - Installs any expansion packs you've added to package.json
+### Optional Modules
 
-> **That's it!** Whether you're installing for the first time, upgrading, or adding expansion packs - these commands do everything.
+Extend BMad with any official modules from the BMad ecosystem. Every skills module requires `core-tools`; `method` is only needed for software delivery.
 
-**Prerequisites**: [Node.js](https://nodejs.org) v20+ required
-
-### Fastest Start: Web UI Full Stack Team at your disposal (2 minutes)
-
-1. **Get the bundle**: Save or clone the [full stack team file](dist/teams/team-fullstack.txt) or choose another team
-2. **Create AI agent**: Create a new Gemini Gem or CustomGPT
-3. **Upload & configure**: Upload the file and set instructions: "Your critical operating instructions are attached, do not break character as directed"
-4. **Start Ideating and Planning**: Start chatting! Type `*help` to see available commands or pick an agent like `*analyst` to start right in on creating a brief.
-5. **CRITICAL**: Talk to BMad Orchestrator in the web at ANY TIME (#bmad-orchestrator command) and ask it questions about how this all works!
-6. **When to move to the IDE**: Once you have your PRD, Architecture, optional UX and Briefs - its time to switch over to the IDE to shard your docs, and start implementing the actual code! See the [User guide](docs/user-guide.md) for more details
-
-### Alternative: Clone and Build
+| Module | What it is |
+| --- | --- |
+| **[Toolsmith](https://docs.bmad-method.org/toolsmith/toolsmith/)** | Smithy (`bmad-toolsmith`) builds, converts, reviews, and packages your own skills, agents, and modules; `bmad-eval` measures whether they work |
+| **[Founder](https://docs.bmad-method.org/founder/founder/)** | Nadia the Founder Advisor coaches the business side of a startup — idea testing, pricing, financial models, fundraising, pitch decks, and an investor room in one shared business record |
+| **[Creative](https://docs.bmad-method.org/creative/creative/)** | Clio the Creative Director coaches voice-grounded talks, essays, scripts, stories, characters, worlds, visual decks, and non-code creative problem solving in one creative record |
+| **[Test Architect (TEA)](https://bmad-code-org.github.io/bmad-method-test-architecture-enterprise/)** | Murat guides risk-based test strategy, framework setup, automation, test review, traceability, and release-gate decisions |
+| **[BMad Loop](https://github.com/bmad-code-org/bmad-loop)** | Deterministic loop orchestrator and TUI that drives unattended epic builds, reviews, verification, and commits |
+| **[Game Dev Studio (GDS)](https://game-dev-studio-docs.bmad-method.org/)** | Game design documents, narrative design, and game-aware planning for Unity, Unreal, Godot, Roblox, and custom engines *(currently v6.12 — v7 coming soon; see its docs)* |
 
 ```bash
-git clone https://github.com/bmadcode/bmad-method.git
-npm run install:bmad # build and install all to a destination folder
+# Install any optional skills modules you want alongside Core Tools
+npx skills add bmad-code-org/BMAD-METHOD/skills/toolsmith --skill '*'
+npx skills add bmad-code-org/BMAD-METHOD/skills/founder --skill '*'
+npx skills add bmad-code-org/BMAD-METHOD/skills/creative --skill '*'
+npx skills add bmad-code-org/bmad-method-test-architecture-enterprise --skill '*'
+
+# BMad Loop is a CLI/TUI orchestrator installed via uv (requires BMad Method)
+uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git"
 ```
 
-## 🌟 Beyond Software Development - Expansion Packs
+> **Organizational and community modules:** [Toolsmith](https://docs.bmad-method.org/toolsmith/toolsmith/) powers the growing organizational and community modules ecosystem — teams and community builders can author, evaluate, package, and share their own BMad modules from any Git repository using the exact same layout and `npx skills add` workflow.
 
-BMAD™'s natural language framework works in ANY domain. Expansion packs provide specialized AI agents for creative writing, business strategy, health & wellness, education, and more. Also expansion packs can expand the core BMAD-METHOD™ with specific functionality that is not generic for all cases. [See the Expansion Packs Guide](docs/expansion-packs.md) and learn to create your own!
+### Install via Native Plugin Marketplaces (Optional)
 
-## Documentation & Resources
+Don't want to use `npx` or prefer your tool's built-in plugin manager? You can also install BMad as native tool plugins (only `uv` is required, no Node.js). Install `bmad-core-tools` first, then add any modular plugin you want (`bmad-method`, `bmad-toolsmith`, `bmad-founder`, `bmad-creative`, `bmad-tea`, or `bmad-loop`, which requires both `bmad-core-tools` and `bmad-method`).
 
-### Essential Guides
+<details>
+<summary>Claude Code</summary>
 
-- 📖 **[User Guide](docs/user-guide.md)** - Complete walkthrough from project inception to completion
-- 🏗️ **[Core Architecture](docs/core-architecture.md)** - Technical deep dive and system design
-- 🚀 **[Expansion Packs Guide](docs/expansion-packs.md)** - Extend BMad to any domain beyond software development
+In an active session:
 
-## Support
+```text
+/plugin marketplace add bmad-code-org/bmad-plugins
+/plugin install bmad-core-tools@bmad
+/plugin install bmad-method@bmad
+```
 
-- 💬 [Discord Community](https://discord.gg/gk8jAdXWmj)
-- 🐛 [Issue Tracker](https://github.com/bmadcode/bmad-method/issues)
-- 💬 [Discussions](https://github.com/bmadcode/bmad-method/discussions)
+Or from your terminal:
 
-## Contributing
+```bash
+claude plugin install bmad-core-tools --marketplace bmad-code-org/bmad-plugins
+claude plugin install bmad-method --marketplace bmad-code-org/bmad-plugins
+```
 
-**We're excited about contributions and welcome your ideas, improvements, and expansion packs!** 🎉
+Claude Code prefixes plugin slash commands with the plugin name (for example, `/bmad-core-tools:bmad setup`), or simply ask Claude to run BMad setup. Optional add-ons: `bmad-toolsmith@bmad`, `bmad-founder@bmad`, `bmad-creative@bmad`, `bmad-tea@bmad`, `bmad-loop@bmad`.
 
-📋 **[Read CONTRIBUTING.md](CONTRIBUTING.md)** - Complete guide to contributing, including guidelines, process, and requirements
+</details>
 
-### Working with Forks
+<details>
+<summary>OpenAI Codex</summary>
 
-When you fork this repository, CI/CD workflows are **disabled by default** to save resources. This is intentional and helps keep your fork clean.
+```bash
+codex plugin marketplace add bmad-code-org/bmad-plugins
+```
 
-#### Need CI/CD in Your Fork?
+Then run `/plugins` in Codex CLI or open the plugin browser in the Codex App to install `bmad-core-tools` and any add-on plugins (`bmad-method`, `bmad-toolsmith`, `bmad-founder`, `bmad-creative`, `bmad-tea`, `bmad-loop`). Start a new session after installing.
 
-See our [Fork CI/CD Guide](.github/FORK_GUIDE.md) for instructions on enabling workflows in your fork.
+</details>
 
-#### Contributing Workflow
+<details>
+<summary>GitHub Copilot CLI</summary>
 
-1. **Fork the repository** - Click the Fork button on GitHub
-2. **Clone your fork** - `git clone https://github.com/YOUR-USERNAME/BMAD-METHOD.git`
-3. **Create a feature branch** - `git checkout -b feature/amazing-feature`
-4. **Make your changes** - Test locally with `npm test`
-5. **Commit your changes** - `git commit -m 'feat: add amazing feature'`
-6. **Push to your fork** - `git push origin feature/amazing-feature`
-7. **Open a Pull Request** - CI/CD will run automatically on the PR
+```bash
+copilot plugin marketplace add bmad-code-org/bmad-plugins
+copilot plugin install bmad-core-tools@bmad
+copilot plugin install bmad-method@bmad
+```
 
-Your contributions are tested when you submit a PR - no need to enable CI in your fork!
+Optional add-ons: `bmad-toolsmith@bmad`, `bmad-founder@bmad`, `bmad-creative@bmad`, `bmad-tea@bmad`, `bmad-loop@bmad`.
+
+</details>
+
+<details>
+<summary>Qwen Code</summary>
+
+```bash
+qwen extensions install bmad-code-org/bmad-plugins:bmad-core-tools
+qwen extensions install bmad-code-org/bmad-plugins:bmad-method
+```
+
+Or run `qwen extensions install bmad-code-org/bmad-plugins` to pick plugins interactively.
+
+</details>
+
+<details>
+<summary>Cursor</summary>
+
+Register `.cursor-plugin/marketplace.json` from `bmad-code-org/bmad-plugins` in Cursor (**Settings → Plugins / Marketplaces** or workspace plugin config) to pick from the 7 modular plugins (`bmad-core-tools` first, then any add-ons), or load a cloned plugin folder directly (such as `plugins/core-tools/` and `plugins/method/`, or the self-contained `plugins/bmad/` bundle).
+
+</details>
+
+<details>
+<summary>Antigravity</summary>
+
+Clone the plugin repository locally and install either the self-contained `plugins/bmad` bundle (`core-tools` + `method` + `toolsmith`) or individual plugin folders under `plugins/`:
+
+```bash
+git clone --depth 1 https://github.com/bmad-code-org/bmad-plugins.git
+agy plugin install ./bmad-plugins/plugins/bmad
+```
+
+</details>
+
+### Run Setup and Keep Updated
+
+Open your coding tool in the project and ask the `bmad` agent to run `bmad setup`. From there, invoke `bmad-build` with what you want to change, or ask `bmad` anytime for help, what to run next, or which optional modules fit your work.
+
+Ask for `bmad status` (or run `npx bmad-method status`) to check installed modules and versions. To update, run `bmad setup` in chat or `npx bmad-method update` in your terminal, then run `bmad setup` to refresh the project. Plugin-managed installs update through your tool's plugin manager, followed by `bmad setup` to refresh `_bmad/`. Releases land frequently on `main`; for release pinning or unreleased `#dev` commits, see [How to Install BMad](https://docs.bmad-method.org/start/install-bmad/).
+
+> [!WARNING]
+> **Upgrading from BMad v6?** Back up `_bmad/` and your BMad output folder (`_bmad-output/`, or commit both in Git) **before** upgrading. To stay on legacy v6.12 instead, run `npx bmad-method@6 install`. Once you install the v7 skills and run `bmad setup`, the `bmad` agent automatically detects legacy v6 files, stale config, retired skills, and v6→v7 module migrations — showing you the full plan and asking for approval before cleaning up older traces or migrating your planning artifacts into the v7 ticket tree.
+
+## Documentation
+
+- **[The BMad Agent](https://docs.bmad-method.org/start/the-bmad-agent/)** — Your in-tool guide for setup, updates, help, and choosing what to run next.
+- **[How to Install BMad](https://docs.bmad-method.org/start/install-bmad/)** — Full install guide, security scan notes, updates, and release pinning.
+- **[Build Your First Change](https://docs.bmad-method.org/start/build-your-first-change/)** — Install BMad and build a small project end to end.
+- **[How BMad Works](https://docs.bmad-method.org/start/how-bmad-works/)** — The four stages, the ticket that is the spec at each level, and where your work starts.
+- **[Start in an Existing Codebase](https://docs.bmad-method.org/existing-codebases/start-in-an-existing-codebase/)** — Add BMad to an existing repository.
+- **[Meet the Agents](https://docs.bmad-method.org/agents/agents/)** — Specialist agents across analysis, product, UX, architecture, and development.
+- **[Add Modules](https://docs.bmad-method.org/customize/add-modules/)** — Add, update, or build optional modules.
+- **[Customize BMad](https://docs.bmad-method.org/customize/customize-bmad/)** — Tailor skills, templates, and rules to your project or team.
+
+## Community
+
+- [Discord](https://discord.gg/gk8jAdXWmj) — Get help, share ideas, and collaborate.
+- [YouTube](https://youtube.com/@BMadCode) — Watch tutorials and master classes.
+- [GitHub Issues](https://github.com/bmad-code-org/BMAD-METHOD/issues) — Report bugs and request features.
+- [GitHub Discussions](https://github.com/bmad-code-org/BMAD-METHOD/discussions) — Join longer community conversations.
+- [BMad Code](https://bmadcode.com) — Explore the wider ecosystem.
+
+## Support and Contributing
+
+BMad Method is built and maintained by [BMad Code](https://bmadcode.com), together with its open source contributors.
+
+BMad is free and open source, with no paywalled workflows or gated community. Star the repository, [buy me a coffee](https://buymeacoffee.com/bmad), or email <contact@bmadcode.com> for corporate sponsorship.
+
+Contributions are welcome — talk to us on [Discord](https://discord.gg/gk8jAdXWmj) and read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for how contributors are credited.
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT License — see [LICENSE](LICENSE) for details.
 
-## Trademark Notice
-
-BMAD™ and BMAD-METHOD™ are trademarks of BMad Code, LLC. All rights reserved.
-
-[![Contributors](https://contrib.rocks/image?repo=bmadcode/bmad-method)](https://github.com/bmadcode/bmad-method/graphs/contributors)
-
-<sub>Built with ❤️ for the AI-assisted development community</sub>
+**BMad** and **BMAD-METHOD** are trademarks of BMad Code, LLC. See [TRADEMARK.md](TRADEMARK.md) for details.
