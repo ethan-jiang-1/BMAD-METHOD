@@ -1,60 +1,63 @@
-# workflow 骨架解剖
+# 交付循环解剖
 
-六条 [workflow](./README.md) 共享同一副骨架。以最长的 `greenfield-fullstack.yaml` 为参照逐段拆解；其余五条是它的裁剪版（去前端环节、换模板名）。
+> [消化层首页](../README.md) · 所属层：workflows ｜ 源码：`skills/method/bmad-build/SKILL.md`、`bmad-retrospective/`、`bmad-walkthrough/`
 
-> [消化层首页](../README.md) · 所属层：workflows ｜ 源文件：`bmad-core/workflows/*.yaml`
-
-## 骨架总览
+## 全景图
 
 ```text
-── 规划段（Web UI 里跑） ──────────────────────────
-analyst      → project-brief.md        （可选整段）
-pm           → prd.md                  （requires: brief）
-ux-expert    → front-end-spec.md       （可选整段；fullstack/ui 才有）
-ux-expert    → v0_prompt               （条件步骤：user_wants_ai_generation）
-architect    → *-architecture.md       （requires: prd [+ front-end-spec]）
-pm           → 更新 prd.md             （条件步骤：架构建议改需求）
-── 验证段 ────────────────────────────────────────
-po           → 跑 po-master-checklist 验证全部产物
-various      → 有问题回到对应代理修
-── 分片段（进入 IDE 的闸门） ──────────────────────
-po           → shard_documents → docs/prd/ 与 docs/architecture/
-── 开发段（IDE 里跑，每 Story 一轮新对话） ─────────
-sm           → create_story → story.md（Draft）
-analyst/pm   → 评审草稿               （可选）
-dev          → implement_story（新对话）→ 状态 Review
-qa           → review_implementation  （可选）→ Done / 留清单
-dev          → 处理 QA 清单           （条件步骤）
-── 收尾段 ────────────────────────────────────────
-repeat       → SM → Dev → QA 循环直到 Epic 完成
-po           → epic_retrospective     （可选）
+                ┌─────────── bmad 首席幕僚（判断 + 路由）───────────┐
+                │                                                  │
+        小改动 ▼                                   复杂工程 ▼
+   ┌──────────────┐                    ┌──────────────────────────────┐
+   │  Fast Lane   │                    │          Full Depth          │
+   │ bmad-build   │                    │ Mary → John → Sally(可选)     │
+   │ route:       │                    │   → Winston → Sofia          │
+   │  oneshot/full│                    │   （每步 facilitate 引擎产出， │
+   │ review:      │                    │    文档进树、蒸馏进 ticket）    │
+   │  none/quick/ │                    │        │                     │
+   │  thorough    │                    │        ▼                     │
+   └──────┬───────┘                    │  story tickets（Sofia 切片）  │
+          │                            └────────┬─────────────────────┘
+          ▼                                     ▼
+   ┌──────────────────────────────────────────────────┐
+   │  逐 ticket：bmad-build（计划→码→验证）            │
+   │  → bmad-code-review（quick/thorough，或 handoff） │
+   │  → bmad-qa-generate-e2e-tests                    │
+   ├──────────────────────────────────────────────────┤
+   │  Epic 完成 → bmad-retrospective（经验写回）        │
+   └──────────────────────────────────────────────────┘
 ```
 
-## YAML 字段语义
+## 一次 bmad-build 的内部节拍
 
-| 字段 | 含义 |
+`bmad-build` SKILL.md 本体只做一件事：跑一次 `render_skill.py --require-version 2`，把渲染出的工作流照走。内部节拍（由 route/review 参数塑形）：
+
+1. **读 ticket**：全文 + `sources:`（已蒸馏），不回读上游文档
+2. **计划**：确认改动面、列出实现步骤（full 档更细）
+3. **实现**：写码 + 自测
+4. **验证**：按 review 档位跑评审（none 跳过 / quick / thorough）
+5. **回写**：ticket 状态、交接说明
+
+HALT 协议贯穿始终：`_bmad/` 缺失或版本不符 → 停下，让 bmad 修装——**永不带病运行**。
+
+## Epic 收尾：retrospective
+
+`bmad-retrospective` 在一个 Epic 完成后跑：哪些估计偏了、哪些蒸馏缺料、哪些门该升档。经验**写回项目**（memory / 定制层），这是官方 "compound engineering that learns and evolves with your project" 的学习回路。
+
+## 项目级走查
+
+`bmad-walkthrough`：给新人（或新代理会话）讲这个项目现在长什么样——树的状态、活跃 initiative、近期交付。`bmad-project-context` 是它的素材提供者。
+
+## 与 v4 的对照
+
+| v4 | v7 |
 | --- | --- |
-| `sequence[].agent` | 这一步由谁执行；`various` 表示"视问题而定" |
-| `creates` / `updates` / `validates` | 这一步对什么文档做什么 |
-| `requires` | 上游依赖：缺了就不该开工 |
-| `optional_steps` / `optional: true` | 可跳过 |
-| `condition` | 进入该步骤的触发条件（人判断） |
-| `notes` | 给人的操作提示，含"存到哪"（SAVE OUTPUT 惯例：拷到项目 `docs/`） |
-| `handoff_prompts` | 阶段交接时可直接粘贴的提示词 |
-| `flow_diagram` | mermaid 全景图 |
+| 六条 workflow YAML（greenfield/brownfield × fullstack/service/ui） | 两条路线 + 调参，项目形态由 altitude 自适应 |
+| 每步存文档到 `docs/`，人肉拷贝 | facilitate 引擎直写容器，ticket 蒸馏 |
+| 新对话纪律靠人守 | 渲染协议 + ticket `sources:` 使任意会话可接手 |
+| epic retrospective "coming soon"（v4 YAML 里的占位） | `bmad-retrospective` 实装 |
 
-## 值得注意的设计
+## 深入
 
-1. **文档是接口。** 每步的 `requires`/`creates` 都是文件名，不是对话状态——这让 Web/IDE 两个环境能靠 `docs/` 目录交接。
-2. **条件步骤都由人判定。** `condition:` 字段（如 `architecture_suggests_prd_changes`）没有执行器，是人读 notes 后决定走不走——workflow 是协议，不是程序。
-3. **分片是独立的、显式的一步。** 它不属于规划也不属于开发，是环境切换的闸门（机制见[上下文管理策略](../patterns/context-engineering.md)）。
-4. **Story 循环强制新对话。** notes 里反复写 "(New Chat)"——见 [FAQ：为什么必须开新对话](../../_faq_on_digested/README.md)。
-
-## 差异速查
-
-| | fullstack | service | ui |
-| --- | --- | --- | --- |
-| 前端规格（ux-expert） | ✓ | ✗ | ✓ |
-| 架构模板 | `fullstack-architecture-tmpl` | `architecture-tmpl` | `front-end-architecture-tmpl` |
-| v0/Lovable 支线 | ✓ | ✗ | ✓ |
-| brownfield 变体额外要求 | 先 `document-project` 记录现状，用 `brownfield-*` 模板族 | 同左 | 同左 |
+- ticket 怎么被切片出来 → [sofia](../agents/sofia.md) 与 [ticket-tree](../system/ticket-tree.md)
+- 每道门的机制 → [quality-gates](../patterns/quality-gates.md)
